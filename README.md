@@ -35,8 +35,8 @@ flowchart LR
 1. The navbar collects the search text and level (`Beginner` by default).
 2. Pressing Enter sets `triggerSearch`.
 3. The app posts `{ text, level }` to `hostUrl + generateEndpoint`.
-4. If the response contains a `roadmap` array, the diagram engine builds the canvas.
-5. References from the same payload render below the map.
+4. If the response contains a `roadmap` array, the diagram engine builds the canvas. Each item needs `id`, `title`, `color`, and `attributes`.
+5. `references` is an object of topic names to URL lists and renders below the map.
 
 ---
 
@@ -94,7 +94,7 @@ export const applicationConfig = {
 };
 ```
 
-The checked-in default points at a remote host. For local work, use the localhost URL above.
+The checked-in default is `https://3.96.63.166:3000/api`. Local AllmapsBE serves HTTP, so use `http://localhost:3000/api` while developing. There is no Vite env override for the API host.
 
 Start the UI:
 
@@ -117,7 +117,7 @@ npm run preview
 npm run deploy
 ```
 
-This builds `dist/` and publishes it with `gh-pages`. The live site is [bravesdevs.github.io/AllmapsFE](https://bravesdevs.github.io/AllmapsFE/).
+This builds `dist/` and publishes it with `gh-pages`. The live site is [bravesdevs.github.io/AllmapsFE](https://bravesdevs.github.io/AllmapsFE/). Vite `base` is `/AllmapsFE/`. `package.json` `homepage` still says `https://bravesdevs.github.io/allmaps/`, which is not the published path.
 
 ---
 
